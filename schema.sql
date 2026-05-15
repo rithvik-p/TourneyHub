@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE, email TEXT UNIQUE, password_hash TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS tournaments (id TEXT PRIMARY KEY, user_id INTEGER, name TEXT, participant_count INTEGER, status TEXT DEFAULT 'ongoing', champion TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (user_id) REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS matches (id TEXT PRIMARY KEY, tournament_id TEXT, match_id TEXT, round_number INTEGER, match_number INTEGER, player1 TEXT, player2 TEXT, score1 INTEGER DEFAULT 0, score2 INTEGER DEFAULT 0, winner TEXT, FOREIGN KEY (tournament_id) REFERENCES tournaments(id));

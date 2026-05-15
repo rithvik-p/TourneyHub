@@ -1,0 +1,27 @@
+TOURNEYH​UB - SETUP INSTRUCTIONS
+
+1. Extract this zip file
+
+2. Create folders:
+   - Open tournament-manager folder
+   - Folders should already exist: templates/, static/
+
+3. Install Python dependencies:
+   pip install -r requirements.txt
+
+4. Initialize database:
+   python -c "from app import init_db; init_db()"
+
+5. Run the application:
+   python app.py
+
+6. Visit: http://localhost:5000
+
+FEATURES:
+- User registration & login
+- Tournament creation with automatic bracket generation
+- Real-time score tracking
+- Dashboard with tournament history
+- BYE handling for uneven player counts
+
+BUILT FOR CS50 FINAL PROJECT
